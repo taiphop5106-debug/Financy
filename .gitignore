@@ -1,0 +1,13 @@
+/node_modules
+/.next
+/out
+/build
+/.vercel
+/tmp_next/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-error.log*
+.DS_Store

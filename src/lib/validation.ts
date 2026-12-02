@@ -1,0 +1,4 @@
+import { z } from 'zod'
+export const transactionSchema = z.object({type:z.enum(['income','expense']),amount_cents:z.number().int().positive().max(100_000_000_00),category_id:z.string().uuid(),description:z.string().trim().max(160).optional().default(''),transaction_date:z.iso.date()})
+export const profileSchema = z.object({full_name:z.string().trim().min(1).max(80),monthly_income_cents:z.number().int().nonnegative().max(100_000_000_00),fixed_expenses_cents:z.number().int().nonnegative().max(100_000_000_00),current_savings_cents:z.number().int().nonnegative().max(100_000_000_00),currency:z.literal('THB')})
+export const recurringSchema=z.object({type:z.enum(['income','expense']),amount_cents:z.number().int().positive().max(100_000_000_00),category_id:z.string().uuid(),description:z.string().trim().max(160).optional().default(''),frequency:z.enum(['weekly','monthly']),next_date:z.iso.date()})
